@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"   
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=ma_clef_secrète
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
